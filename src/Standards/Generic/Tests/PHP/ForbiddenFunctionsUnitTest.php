@@ -35,6 +35,7 @@ final class ForbiddenFunctionsUnitTest extends AbstractSniffUnitTest
             4  => 1,
             6  => 1,
             62 => 1,
+            69 => 1,
         ];
 
         return $errors;

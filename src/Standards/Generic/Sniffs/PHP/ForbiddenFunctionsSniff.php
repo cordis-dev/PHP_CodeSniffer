@@ -148,6 +148,14 @@ class ForbiddenFunctionsSniff implements Sniff
             }
         }
 
+        // Skip over the reference operator in a "function &name()" declaration.
+        if ($tokens[$prevToken]['code'] === T_BITWISE_AND) {
+            $beforeReference = $phpcsFile->findPrevious(Tokens::$emptyTokens, ($prevToken - 1), null, true);
+            if ($tokens[$beforeReference]['code'] === T_FUNCTION) {
+                $prevToken = $beforeReference;
+            }
+        }
+
         if (isset($ignore[$tokens[$prevToken]['code']]) === true) {
             // Not a call to a PHP function.
             return;

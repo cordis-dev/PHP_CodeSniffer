@@ -60,3 +60,10 @@ $size = $class?->sizeof($array);
 function doSomething() {}
 
 $size = sizeof /*comment*/ ($array);
+
+class ReturnByReference {
+    public function &sizeof() {}
+    public function & /*comment*/ delete() {}
+}
+
+$size = $flags & sizeof($array);

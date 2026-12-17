@@ -30,15 +30,14 @@ final class DeprecatedFunctionsUnitTest extends AbstractSniffUnitTest
      */
     public function getErrorList()
     {
-        $errors = [];
-
-        if (PHP_VERSION_ID >= 70200 && PHP_VERSION_ID < 80000) {
-            $errors[3] = 1;
-        }
-
-        if (PHP_VERSION_ID >= 70300 && PHP_VERSION_ID < 80000) {
-            $errors[4] = 1;
-        }
+        $errors = [
+            3  => 1,
+            4  => 1,
+            6  => 1,
+            7  => 1,
+            15 => 1,
+            16 => 1,
+        ];
 
         if (PHP_VERSION_ID >= 80000) {
             $errors[5] = 1;
